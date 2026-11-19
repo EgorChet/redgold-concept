@@ -1,0 +1,17 @@
+---
+import { u } from '../lib/url.js';
+import { products } from '../data/site.js';
+---
+<section id="collection">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="hand rv">коллекция</div><h2 class="h2 rv">Банки «Красное золото»</h2></div>
+      <a class="lnk rv" href="#contact">Запросить прайс-лист</a>
+    </div>
+    <div class="grid">
+      {products.map((p) => (
+        <a class="tile rv" href="#contact"><div class="im"><img src={u(`img/prod/${p[0]}.png`)} alt="" loading="lazy"></div><b>{p[1]}</b><span>{p[2]}</span></a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import { u } from '../lib/url.js';
+import { news } from '../data/site.js';
+---
+<section id="news">
+  <div class="wrap">
+    <div class="head"><div><div class="hand rv">новости</div><h2 class="h2 rv">Что происходит</h2></div></div>
+    <div class="news">
+      {news.map((n) => (
+        <a class="nw rv" href="#"><div class="im"><img src={u(n[0])} alt="" loading="lazy"></div><time>{n[1]}</time><h3>{n[2]}</h3><p>{n[3]}</p></a>
+      ))}
+    </div>
+  </div>
+</section>

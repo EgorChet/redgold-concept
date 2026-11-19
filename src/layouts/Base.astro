@@ -1,0 +1,21 @@
+---
+import '../styles/global.css';
+import { u } from '../lib/url.js';
+const { title = 'Красное Золото — икра Камчатки и Сахалина' } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="icon" href={u('img/logo_black.png')}>
+<link rel="stylesheet" href={u('fonts/fonts.css')}>
+</head>
+<body>
+<div id="ld"><img src={u('img/logo_black.png')} alt=""><i></i></div>
+<canvas id="topRope"></canvas>
+<slot />
+<script>import '../scripts/main.js';</script>
+</body>
+</html>
