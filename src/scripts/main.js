@@ -71,12 +71,12 @@ $$('.num b').forEach((el) => {
   let cur = -1;
   function pick(i) {
     if (i === cur) return; cur = i;
-    const s = species[i], sh = shots[i % shots.length];
+    const s = species[i], slug = ['gorbusha', 'kata', 'nerka', 'kizhuch', 'chavycha'][i];
     items.forEach((li, j) => li.classList.toggle('on', i === j));
     bead.style.setProperty('--d', (s[2] * MM) + 'px');
     $('.stage .rule').style.setProperty('--mm', MM + 'px');
     ph.style.opacity = 0; ph.classList.remove('z');
-    setTimeout(() => { ph.style.backgroundImage = `url(${u(sh[0])})`; ph.style.backgroundPosition = sh[1]; ph.style.opacity = 1; setTimeout(() => ph.classList.add('z'), 80); }, 380);
+    setTimeout(() => { ph.style.backgroundImage = `url(${u('img/species/' + slug + '.jpg')})`; bead.style.backgroundImage = `url(${u('img/species/' + slug + '-1.jpg')})`; ph.style.opacity = 1; setTimeout(() => ph.classList.add('z'), 80); }, 380);
   }
   items.forEach((li, i) => $('button', li).addEventListener('click', () => pick(i)));
   pick(0);
