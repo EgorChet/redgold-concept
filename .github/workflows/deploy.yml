@@ -27,7 +27,12 @@ jobs:
       - name: Build Astro
         run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}
+          BASE_PATH: ${{ vars.CUSTOM_DOMAIN && '/' || format('/{0}', github.event.repository.name) }}
+          SITE_URL: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          CNAME: ${{ vars.CUSTOM_DOMAIN }}
+          YANDEX_VERIFICATION: ${{ vars.YANDEX_VERIFICATION }}
+          GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION }}
+          BING_VERIFICATION: ${{ vars.BING_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
