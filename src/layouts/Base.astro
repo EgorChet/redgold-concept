@@ -1,7 +1,12 @@
 ---
 import '../styles/global.css';
 import { u } from '../lib/url.js';
-const { title = 'Красное Золото — икра Камчатки и Сахалина' } = Astro.props;
+const { title = 'Красное Золото — красная икра Камчатки и Сахалина, оптом', description = 'Красная икра лососёвых «Красное Золото»: горбуша, кета, нерка, кижуч, чавыча. Свежая икра без заморозки и пастеризации, собственная лаборатория, поставки в федеральные сети с 1997 года.' } = Astro.props;
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'Красное Золото', alternateName: 'Северо-Восточная Компания',
+  url: 'https://redgold.ru', foundingDate: '1997', telephone: '+7 495 128-24-24', email: 'info@redgold.ru',
+  address: { '@type': 'PostalAddress', streetAddress: 'ул. Салтыковская, д. 8', addressLocality: 'Москва', postalCode: '111673', addressCountry: 'RU' },
+});
 ---
 <!doctype html>
 <html lang="ru">
@@ -9,11 +14,20 @@ const { title = 'Красное Золото — икра Камчатки и С
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={u('img/nature/volcano2.jpg')}>
 <link rel="icon" href={u('img/logo_black.png')}>
+<link rel="preload" href={u('fonts/CormorantGaramond-normal-300-cyrillic.woff2')} as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href={u('fonts/fonts.css')}>
+<script type="application/ld+json" set:html={ld}></script>
 </head>
 <body>
-<div id="ld"><img src={u('img/logo_black.png')} alt=""><i></i></div>
+<div id="ld"><div class="halves"><i></i><i></i></div><div class="mid"><img src={u('img/logo_white.png')} alt=""><div class="beads"><b></b><b></b><b></b><b></b><b></b></div></div></div>
 <canvas id="topRope"></canvas>
 <slot />
 <script>import '../scripts/main.js';</script>

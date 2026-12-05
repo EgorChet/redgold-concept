@@ -24,15 +24,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Build Astro (new version)
+      - name: Build Astro
         run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/new
-      - name: Assemble portal + old + new
-        run: python3 scripts/assemble.py "/${{ github.event.repository.name }}"
+          BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build

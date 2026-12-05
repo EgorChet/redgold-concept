@@ -9,7 +9,6 @@
     "preview": "astro preview --port 4322"
   },
   "dependencies": {
-    "astro": "^7.4.13",
-    "puppeteer-core": "^25.18.1"
+    "astro": "^7.4.13"
   }
 }
