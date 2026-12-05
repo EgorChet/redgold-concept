@@ -1,7 +1,5 @@
 import { species, shots, points } from '../data/site.js';
 import { u } from '../lib/url.js';
-import { makeRope, drawRope } from './rope.js';
-import { initChain } from './chain.js';
 
 const q = new URLSearchParams(location.search);
 const NORV = q.has('norv');
@@ -13,29 +11,15 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const t0 = Date.now();
   const done = () => document.body.classList.add('loaded');
   if (q.has('noloader')) { done(); return; }
-  const go = () => setTimeout(done, Math.max(0, 1900 - (Date.now() - t0)));
+  const go = () => setTimeout(done, Math.max(0, 2400 - (Date.now() - t0)));
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
   setTimeout(done, 7000);
 })();
 
 // ---- header
 const nav = $('#nav');
-// ---- thin braided rope along the top edge = progress through the whole site
-const top = $('#topRope');
-const tctx = top ? top.getContext('2d') : null;
-let topRope = null, topDpr = 0;
-function drawTop() {
-  if (!tctx) return;
-  const vw = innerWidth, dpr = Math.min(2, devicePixelRatio || 1);
-  if (top.width !== Math.round(vw * dpr) || topDpr !== dpr) { top.width = Math.round(vw * dpr); top.height = 12 * dpr; top.style.width = vw + 'px'; top.style.height = '12px'; topRope = makeRope(9, dpr); topDpr = dpr; }
-  tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  tctx.clearRect(0, 0, vw, 12);
-  const h = document.documentElement, p = Math.max(0, Math.min(1, scrollY / Math.max(1, h.scrollHeight - innerHeight)));
-  if (p > 0.002) drawRope(tctx, topRope, { x0: 0, x1: vw * p, yAt: () => 6, phase: 0, frayEnd: p < 0.995 });
-}
-function onScroll() { nav.classList.toggle('s', scrollY > 80); drawTop(); }
+function onScroll() { nav.classList.toggle('s', scrollY > 80); }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', drawTop);
 onScroll();
 
 // ---- reveal: replays every time a block enters the viewport
@@ -151,4 +135,3 @@ $$('.num b').forEach((el) => {
 // ---- form
 $('#f').addEventListener('submit', (e) => { e.preventDefault(); e.target.style.display = 'none'; $('#ok').style.display = 'block'; });
 
-initChain();

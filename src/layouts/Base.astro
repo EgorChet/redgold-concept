@@ -27,8 +27,7 @@ const ld = JSON.stringify({
 <script type="application/ld+json" set:html={ld}></script>
 </head>
 <body>
-<div id="ld"><div class="halves"><i></i><i></i></div><div class="mid"><img src={u('img/logo_white.png')} alt=""><div class="beads"><b></b><b></b><b></b><b></b><b></b></div></div></div>
-<canvas id="topRope"></canvas>
+<div id="ld"><div class="lw"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg><span class="bead"></span></div><img class="lg2" src={u('img/logo_black.png')} alt=""></div>
 <slot />
 <script>import '../scripts/main.js';</script>
 </body>
