@@ -1,0 +1,158 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { u } from '../lib/url.js';
+import { products, species, news, steps } from '../data/site.js';
+const dir = path.join(process.cwd(), 'public', 'img', 'partners');
+const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.png') && !/^(Logo|ikrarazmer)/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection', 'Коллекция'], ['#species', 'Икра'], ['#geo', 'География'], ['#contact', 'Контакты']];
+---
+<header class="nav" id="nav">
+  <div class="wrap row">
+    <a class="brand" href="#top" aria-label="Красное Золото"><b>КРАСНОЕ</b><span>ЗОЛОТО</span></a>
+    <nav class="links" id="links">
+      {links.map((l) => <a href={l[0]}>{l[1]}</a>)}
+    </nav>
+    <a class="btn sm" href="#contact">Прайс-лист</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hg">
+    <div class="ht">
+      <div class="eyebrow">группа компаний · с 1997 года</div>
+      <h1 >Икра Камчатки и <em>Сахалина</em></h1>
+      <p class="sub">Свежая красная икра из рыбы, выловленной у берегов Камчатки и Сахалина. Без заморозки и пастеризации, с контролем качества на каждом этапе.</p>
+      <div class="cta"><a class="btn" href="#contact">Получить прайс-лист</a><a class="btn ghost" href="#collection">Смотреть коллекцию</a></div>
+    </div>
+    <div class="hi"><img src={u('img/hero.webp')} alt="Красная икра «Красное Золото» в банках и бочонках" width="1024" height="731" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap nums">
+    <div class="num"><b data-from="1990" data-to="1997">1997</b><span>год основания</span></div>
+    <div class="num"><b data-to="25" data-suf="+">25+</b><span>лет на рынке</span></div>
+    <div class="num"><b data-to="18">18</b><span>городов присутствия</span></div>
+    <div class="num"><b data-to="12">12</b><span>месяцев срок годности</span></div>
+  </div>
+</section>
+
+<section id="standard" class="alt">
+  <div class="wrap two">
+    <figure class="pic rv"><img src={u('img/roe-a.webp')} alt="Красная икра в деревянных ложках" loading="lazy" width="1024" height="731"></figure>
+    <div class="rv">
+      <div class="eyebrow">премиальный стандарт</div>
+      <h2>Мы контролируем каждый <em>этап</em></h2>
+      <p>От отбора сырья до выпуска готового продукта. Икру делают из свежей рыбы прямо в местах вылова, без заморозки, пастеризации и термообработки — поэтому сохраняются все полезные свойства.</p>
+      <ul class="chips"><li>Свежая икра без заморозки</li><li>Собственная лаборатория</li><li>Поставки в федеральные сети</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="eyebrow rv">наш главный принцип</div>
+    <h2 class="rv">От улова до <em>полки</em></h2>
+    <div class="steps">
+      {steps.map((s, i) => (
+        <article class="step rv"><b>{String(i + 1).padStart(2, '0')}</b><h3>{s[0]}</h3><small>{s[1]}</small><p>{s[2]}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="collection" class="alt">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow rv">коллекция</div><h2 class="rv">Банки «Красное <em>Золото</em>»</h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
+    <div class="grid">
+      {products.map((p) => (
+        <a class="card rv" href="#contact"><div class="im"><img src={u(`img/prod-${p[0]}.webp`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="640" height="480"></div><b>{p[1]}</b><span>{p[2]}</span></a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="species">
+  <div class="wrap">
+    <div class="eyebrow rv">икра лососёвых</div>
+    <h2 class="rv">У каждой рыбы свой <em>вкус</em></h2>
+    <div class="sp">
+      {species.map((s) => (
+        <article class="spc rv">
+          <div class="bd"><i style={`--d:${s[2] * 15}px;--c1:${s[4][0]};--c2:${s[4][1]};--c3:${s[4][2]}`}></i></div>
+          <h3>{s[0]}</h3><small>{s[1]}</small><p>{s[3]}</p>
+        </article>
+      ))}
+    </div>
+    <p class="scale rv">Икринки показаны в масштабе 4:1.</p>
+    <div class="facts">
+      <div class="fact rv"><b>31 г</b><span>белка в 100 граммах</span></div>
+      <div class="fact rv"><b>232 ккал</b><span>энергетическая ценность, 971 кДж</span></div>
+      <div class="fact rv"><b>A · B1 · B2 · E · PP</b><span>витамины, а также калий, кальций, магний, натрий, железо и фосфор</span></div>
+      <div class="fact rv"><b>−6…−1 °C</b><span>температура хранения; срок годности 12 месяцев</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <img src={u('img/band.webp')} alt="" loading="lazy" width="2000" height="1125">
+  <div class="t rv"><div class="eyebrow">Камчатка · Сахалин</div><h2>Каждая банка — из <em>свежего улова</em></h2></div>
+  <div class="credit">Камчатка. Фото: kuhnmi, Wikimedia Commons, CC BY 2.0</div>
+</section>
+
+<section id="geo" class="alt">
+  <div class="wrap">
+    <div class="eyebrow rv">география присутствия</div>
+    <h2 class="rv">От Камчатки до <em>Лимы</em></h2>
+    <div class="map rv" id="map"><img src={u('img/map.png')} alt="Карта присутствия" loading="lazy"></div>
+    <p class="note">Наведите на точку, чтобы увидеть город</p>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="eyebrow rv">новости</div>
+    <h2 class="rv">Что <em>происходит</em></h2>
+    <div class="news">
+      {news.map((n) => (
+        <article class="nw rv"><div class="im"><img src={u(n[0])} alt="" loading="lazy" width="900" height="600"></div><time>{n[1]}</time><h3>{n[2]}</h3><p>{n[3]}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap"><div class="eyebrow rv">нам доверяют</div>
+    <div class="logos" id="logos">{logos.map((f) => (<div><img src={u(`img/partners/${f}`)} alt="" loading="lazy"></div>))}</div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap two ct">
+    <div class="rv">
+      <div class="eyebrow">контакты</div>
+      <h2>Работаем с <em>бизнесом</em></h2>
+      <div class="lab">отдел продаж</div><a class="bigl" href="tel:+74951282424">+7 (495) 128-24-24</a><a class="bigl" href="tel:+79017599454">+7 (901) 759-94-54</a>
+      <div class="lab">отдел качества</div><a class="bigl" href="tel:+74951282424,176">+7 (495) 128-24-24, доб. 176</a>
+      <div class="lab">почта</div><a class="bigl" href="mailto:info@redgold.ru">info@redgold.ru</a>
+      <div class="lab">адрес</div><span class="bigl">111673, Москва, ул. Салтыковская, д. 8</span>
+    </div>
+    <div class="rv">
+      <p class="hint">Мы работаем только с юридическими лицами и ИП.</p>
+      <form id="f">
+        <input placeholder="Имя" required><input placeholder="Телефон" required><input type="email" placeholder="Email"><input placeholder="Город или регион"><textarea placeholder="Сообщение"></textarea>
+        <button class="btn" type="submit">Отправить</button>
+        <p class="hint">В этой версии форма никуда не отправляется.</p>
+      </form>
+      <div class="thanks" id="ok">Спасибо за заявку. Мы свяжемся с Вами в ближайшее время.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fr"><img src={u('img/logo.webp')} alt="Красное Золото" width="120" height="120" loading="lazy"><div>©2022–2026 Северо-Восточная Компания. Неофициальный концепт нового сайта, сделан для себя.</div></div>
+</footer>

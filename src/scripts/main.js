@@ -1,4 +1,4 @@
-import { species, shots, points } from '../data/site.js';
+import { points } from '../data/site.js';
 import { u } from '../lib/url.js';
 
 const q = new URLSearchParams(location.search);
@@ -11,7 +11,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const t0 = Date.now();
   const done = () => document.body.classList.add('loaded');
   if (q.has('noloader')) { done(); return; }
-  const go = () => setTimeout(done, Math.max(0, 2400 - (Date.now() - t0)));
+  const go = () => setTimeout(done, Math.max(0, 2300 - (Date.now() - t0)));
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
   setTimeout(done, 7000);
 })();
@@ -21,6 +21,9 @@ const nav = $('#nav');
 function onScroll() { nav.classList.toggle('s', scrollY > 80); }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+const burger = $('#burger');
+burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+$$('#links a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); document.body.style.overflow = ''; }));
 
 // ---- reveal: replays every time a block enters the viewport
 const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -48,23 +51,6 @@ $$('.num b').forEach((el) => {
     } else if (e.intersectionRatio === 0) { tok++; cancelAnimationFrame(raf); el.textContent = from; }
   }), { threshold: [0, 0.6] }).observe(el);
 });
-
-// ---- species: real photo + a loupe ring showing the real size
-(function () {
-  const items = $$('#fish li'), bead = $('#bead'), ph = $('#ph'), MM = 37.8;
-  let cur = -1;
-  function pick(i) {
-    if (i === cur) return; cur = i;
-    const s = species[i], slug = ['gorbusha', 'kata', 'nerka', 'kizhuch', 'chavycha'][i];
-    items.forEach((li, j) => li.classList.toggle('on', i === j));
-    bead.style.setProperty('--d', (s[2] * MM) + 'px');
-    $('.stage .rule').style.setProperty('--mm', MM + 'px');
-    ph.style.opacity = 0; ph.classList.remove('z');
-    setTimeout(() => { ph.style.backgroundImage = `url(${u('img/species/' + slug + '.jpg')})`; bead.style.backgroundImage = `url(${u('img/species/' + slug + '-1.jpg')})`; ph.style.opacity = 1; setTimeout(() => ph.classList.add('z'), 80); }, 380);
-  }
-  items.forEach((li, i) => $('button', li).addEventListener('click', () => pick(i)));
-  pick(0);
-})();
 
 // ---- map: points fly in from Kamchatka every time the map comes into view
 (function () {

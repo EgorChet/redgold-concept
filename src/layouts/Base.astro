@@ -16,18 +16,18 @@ const ld = JSON.stringify({
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#120a09">
+<meta name="theme-color" content="#1f1f1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content={u('img/nature/volcano2.jpg')}>
-<link rel="icon" href={u('img/logo_black.png')}>
-<link rel="preload" href={u('fonts/CormorantGaramond-normal-300-cyrillic.woff2')} as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content={u('img/hero.webp')}>
+<link rel="icon" href={u('img/logo.webp')}>
+<link rel="preload" href={u('fonts/manrope-cyrillic-wght-normal.woff2')} as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href={u('fonts/fonts.css')}>
 <script type="application/ld+json" set:html={ld}></script>
 </head>
 <body>
-<div id="ld"><div class="lw"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg><span class="bead"></span></div><img class="lg2" src={u('img/logo_black.png')} alt=""></div>
+<div id="ld"><i class="p t"></i><i class="p b"></i><div class="mid"><img src={u('img/logo.webp')} alt="" width="200" height="200"><span class="ln"></span></div></div>
 <slot />
 <script>import '../scripts/main.js';</script>
 </body>
